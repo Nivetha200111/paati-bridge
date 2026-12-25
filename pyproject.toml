@@ -1,0 +1,22 @@
+[project]
+name = "paati-bridge"
+version = "0.1.0"
+description = "A Tamil-English family call where Paati is the one learning"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi",
+    "httpx",
+    "python-dotenv",
+    "python-multipart",
+    "uvicorn[standard]",
+]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

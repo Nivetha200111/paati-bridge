@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="icon" href="/static/icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta+Malar:wght@400;600;800&display=swap">
+  <link rel="stylesheet" href="/static/style.css">
+  <title>Call with Paati</title>
+</head>
+<body class="child">
+  <main id="welcome" class="welcome">
+    <h1>Call with Paati</h1>
+    <p class="lead">Send her the link, then join. Hold the button to talk in English, and let go to send.</p>
+    <button id="invite" class="second" type="button">Send Paati her link</button>
+    <button id="join" class="main" type="button">Join the call</button>
+    <p id="problem" class="problem" role="alert"></p>
+    <p class="note">Your voice goes to Sarvam AI to be translated. This app deletes it a few hours after the call.</p>
+  </main>
+  <main id="call" class="call" hidden>
+    <header><p id="status" role="status"></p><p id="demo" class="demo" hidden>Demo mode: these lines are canned, not what you said</p></header>
+    <ol id="lines"></ol>
+    <p id="empty" class="empty">Say hello. She'll hear you first, then the Tamil.</p>
+    <footer>
+      <button id="talk" class="talk" type="button" aria-describedby="hint"><span>Talk</span></button>
+      <p id="hint" class="hint">Hold to talk</p>
+    </footer>
+  </main>
+  <script type="module" src="/static/child.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="icon" href="/static/icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta+Malar:wght@400;600;800&display=swap">
+  <link rel="stylesheet" href="/static/style.css">
+  <title>பேரப்பிள்ளையோட பேசலாம்</title>
+</head>
+<body class="paati">
+  <main id="welcome" class="welcome">
+    <h1>வாங்க பாட்டி, பேசலாம்!</h1>
+    <p class="lead">நீங்க தமிழ்ல பேசுங்க. உங்க பேரப்பிள்ளைக்கு இங்கிலீஷ்ல கேட்கும்.</p>
+    <button id="join" class="main" type="button">பேச ஆரம்பிக்கலாம்</button>
+    <p id="problem" class="problem" role="alert"></p>
+    <p class="note">மொழிபெயர்க்க உங்க குரல் Sarvam AI-க்கு போகும். அழைப்பு முடிஞ்ச சில மணி நேரத்துல இங்க இருந்து அழிஞ்சிடும்.</p>
+  </main>
+  <main id="call" class="call" hidden>
+    <header><p id="status" role="status"></p><p id="demo" class="demo" hidden>இது டெமோ. நீங்க பேசினது இல்ல, மாதிரி வரிகள்.</p></header>
+    <ol id="lines"></ol>
+    <p id="empty" class="empty">கீழ இருக்கிற பட்டனை அழுத்திப் பிடிச்சு பேசுங்க.</p>
+    <section id="saved" class="saved" hidden>
+      <h2>என் இங்கிலீஷ்</h2>
+      <ul id="saved-lines"></ul>
+    </section>
+    <footer>
+      <div id="ready" class="ready" hidden>
+        <p id="ready-letters"></p>
+        <button id="cancel-ready" class="quiet" type="button">வேண்டாம்</button>
+      </div>
+      <button id="talk" class="talk" type="button" aria-describedby="hint"><span>பேசுங்க</span></button>
+      <p id="hint" class="hint">அழுத்திப் பிடிச்சு பேசுங்க</p>
+    </footer>
+  </main>
+  <dialog id="practice" aria-labelledby="letters">
+    <p id="letters" class="letters"></p>
+    <p id="english" class="english" lang="en"></p>
+    <p id="tamil" class="tamil"></p>
+    <button id="listen" class="second" type="button">மெதுவா கேளுங்க</button>
+    <button id="try" class="talk small" type="button" aria-describedby="try-hint"><span>சொல்லுங்க</span></button>
+    <p id="try-hint" class="hint"></p>
+    <button id="mine" class="quiet" type="button" hidden>என் குரலைக் கேட்க</button>
+    <button id="keep" class="main" type="button">பேரப்பிள்ளைக்கு சர்ப்ரைஸா வெச்சுக்கலாம்</button>
+    <button id="close" class="quiet" type="button">மூடு</button>
+    <p class="note">நீங்க பழகுறது யாருக்கும் கேட்காது.</p>
+  </dialog>
+  <script type="module" src="/static/paati.js"></script>
+</body>
+</html>
