@@ -6,18 +6,21 @@
   <link rel="icon" href="/static/icon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta+Malar:wght@400;600;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Tamil:wght@400..800&display=swap">
   <link rel="stylesheet" href="/static/style.css">
   <title>Paati Bridge</title>
   <meta name="description" content="Talk to your Tamil grandmother in English. You each hear the other's real voice, then what it means.">
 </head>
-<body class="child">
-  <main class="welcome home">
-    <h1>Call Paati. Say what you'd say if you shared a language.</h1>
-    <p class="lead">You speak English and she speaks Tamil. You each hear the other's real voice first, then what it means.</p>
-    <button id="start" class="main" type="button">Call Paati</button>
-    <p id="problem" class="problem" role="alert"></p>
-    <p class="note">You'll get a link to send her. She needs a phone with a browser, and no app or login.</p>
+<body>
+  <main class="app" data-mood="paati">
+    <header class="top"><p>Paati Bridge</p></header>
+    <div class="opening">
+      <h1><span id="says" lang="ta">சாப்டியா?</span></h1>
+      <p id="means" class="under">That's "did you eat?" She'll ask. Every time.</p>
+      <p id="problem" class="problem" role="alert"></p>
+    </div>
+    <button id="poke" class="seat" type="button" aria-label="Poke Paati"></button>
+    <button id="start" class="go" type="button">Call Paati</button>
   </main>
   <script type="module" src="/static/home.js"></script>
 </body>

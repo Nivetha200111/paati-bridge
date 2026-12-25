@@ -6,27 +6,29 @@
   <link rel="icon" href="/static/icon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta+Malar:wght@400;600;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Tamil:wght@400..800&display=swap">
   <link rel="stylesheet" href="/static/style.css">
   <title>Call with Paati</title>
 </head>
-<body class="child">
-  <main id="welcome" class="welcome">
-    <h1>Call with Paati</h1>
-    <p class="lead">Send her the link, then join. Hold the button to talk in English, and let go to send.</p>
-    <button id="invite" class="second" type="button">Send Paati her link</button>
-    <button id="join" class="main" type="button">Join the call</button>
-    <p id="problem" class="problem" role="alert"></p>
+<body>
+  <main id="welcome" class="app" data-mood="child">
+    <header class="top"><p>Paati Bridge</p></header>
+    <div class="hero">
+      <h1>First, send Paati her link</h1>
+      <p class="under">She taps it and she's in. There's nothing to install.</p>
+      <button id="invite" class="do" type="button">Send the link</button>
+      <p id="problem" class="problem" role="alert"></p>
+    </div>
     <p class="note">Your voice goes to Sarvam AI to be translated. This app deletes it a few hours after the call.</p>
+    <div id="waiting" class="seat"></div>
+    <button id="join" class="go" type="button">Join the call</button>
   </main>
-  <main id="call" class="call" hidden>
-    <header><p id="status" role="status"></p><p id="demo" class="demo" hidden>Demo mode: these lines are canned, not what you said</p></header>
-    <ol id="lines"></ol>
-    <p id="empty" class="empty">Say hello. She'll hear you first, then the Tamil.</p>
-    <footer>
-      <button id="talk" class="talk" type="button" aria-describedby="hint"><span>Talk</span></button>
-      <p id="hint" class="hint">Hold to talk</p>
-    </footer>
+  <main id="call" class="app" data-mood="child" hidden>
+    <header class="top"><p id="status" role="status"></p><p id="demo" class="demo" hidden>Demo with sample lines</p></header>
+    <nav class="strip" aria-label="Lines so far" hidden></nav>
+    <section class="stage" aria-live="polite"></section>
+    <div class="seat"></div>
+    <button id="talk" class="talk" type="button"><span id="hint">Hold to talk</span></button>
   </main>
   <script type="module" src="/static/child.js"></script>
 </body>

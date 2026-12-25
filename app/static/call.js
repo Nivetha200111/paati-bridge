@@ -9,6 +9,10 @@ export const player = new Player();
 export const microphone = new Microphone();
 export const turns = new Map();
 
+let speaking = false;
+/** The loudness of whoever is talking: you while you hold the button, otherwise what is playing. */
+export const voice = () => (speaking ? microphone.level() : player.level());
+
 export const clip = (id) => async () => {
   const response = await fetch(`${api}/clips/${id}`);
   if (!response.ok) throw new Error("clip missing");
@@ -37,7 +41,7 @@ export async function prepareLine(turnId) {
 
 /**
  * Joins the call. `on` holds the page's handlers:
- * turn(turn), presence(bool), ended(), offline(bool), demo(), delay(part, seconds)
+ * turn(turn, past), presence(bool), ended(), offline(bool), demo(), delay(part, seconds)
  */
 export async function join(on) {
   await unlock();
@@ -60,7 +64,7 @@ export async function join(on) {
       if (demo) on.demo();
       for (const turn of past) {
         turns.set(turn.id, turn);
-        on.turn(turn);
+        on.turn(turn, true);
       }
     },
     turn({ turn }) {
@@ -126,22 +130,25 @@ export async function join(on) {
 
 /** Hold to record, let go to finish. Works with a finger, a mouse, Space or Enter. */
 export function holdToTalk(node, { onStart, onDone, onError }) {
-  const dots = Array.from({ length: 12 }, (_, i) => {
-    const dot = element("i");
-    dot.style.setProperty("--turn", `${i * 30}deg`);
-    return dot;
-  });
-  node.append(...dots);
+  const bars = Array.from({ length: 27 }, () => element("i"));
+  const wave = element("span", "wave");
+  wave.append(...bars);
+  node.prepend(wave);
+  const levels = bars.map(() => 0);
   let recording = null;
 
+  // The speaker's own voice, running across the button as they talk.
   const showLevel = () => {
-    const lit = recording ? Math.ceil(microphone.level() * dots.length) : 0;
-    dots.forEach((dot, i) => dot.classList.toggle("lit", i < lit));
+    levels.shift();
+    levels.push(recording ? microphone.level() : 0);
+    if (!recording) levels.fill(0);
+    bars.forEach((bar, i) => bar.style.setProperty("--level", levels[i].toFixed(2)));
     if (recording) requestAnimationFrame(showLevel);
   };
 
   const finish = () => {
     recording = null;
+    speaking = false;
     node.classList.remove("on");
     player.hold(false);
   };
@@ -156,6 +163,7 @@ export function holdToTalk(node, { onStart, onDone, onError }) {
       player.hold(false);
       return onError(error);
     }
+    speaking = true;
     node.classList.add("on");
     onStart?.();
     showLevel();

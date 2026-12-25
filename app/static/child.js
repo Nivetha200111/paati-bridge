@@ -1,63 +1,54 @@
-import { button, clip, element, holdToTalk, join, player, turns } from "./call.js";
+import { clip, holdToTalk, join, player, turns, voice as loudness } from "./call.js";
+import { face, talkWith } from "./faces.js";
+import { Lines, clock, line, moodOf, play } from "./lines.js";
 
 const $ = (id) => document.getElementById(id);
 const delays = new Map();
 let send;
 
-const FAILED = {
-  hear: "Paati heard your voice, but the words weren't clear enough to translate.",
-  "daily limit": "Paati heard your voice. Today's translations have run out.",
+const LOST = {
+  hear: "She heard your voice, but the words weren't clear enough to translate.",
+  "daily limit": "She heard your voice. Today's translations have run out.",
 };
 
-function show(turn) {
+function print(turn) {
   const mine = turn.sender === "child";
-  const row = element("li", `line ${mine ? "mine" : "theirs"}`);
-  row.id = `turn-${turn.id}`;
+  const who = `${mine ? "You" : "Paati"}, ${clock(turn, "en-IN")}`;
+  const voice = !mine && play("Her voice", () => player.playNow(clip(turn.voice)));
 
   if (turn.own_english) {
-    row.classList.add("herself");
-    row.append(
-      element("p", "tag", "Paati said this herself"),
-      element("p", "big", turn.own_english),
-      element("p", "small", "No translator. She practised it for you.")
-    );
-  } else if (turn.text) {
-    row.append(
-      element("p", "big", mine ? turn.heard : turn.text),
-      element("p", "small", mine ? turn.text : turn.heard)
-    );
-    row.lastChild.lang = "ta";
-  } else if (turn.failed) {
-    const lost = mine ? FAILED[turn.failed] ?? "Paati heard your voice, but the translation didn't work." : "";
-    row.append(element("p", "small", lost || "That one couldn't be translated. Play her voice again?"));
-  } else {
-    row.append(element("p", "small waiting", mine ? "Paati is hearing your voice…" : "Paati is speaking…"));
+    return line("english", {
+      who,
+      text: turn.own_english,
+      under: "She said that in English, by herself. She's been practising.",
+      actions: [voice],
+    });
   }
-
-  if (!mine) {
-    const tools = element("div", "tools");
-    tools.append(button("quiet", "Her voice", () => player.playNow(clip(turn.voice))));
-    if (turn.translation) {
-      tools.append(button("quiet", "In English", () => player.playNow(clip(turn.translation))));
-    }
-    row.append(tools);
+  if (turn.text) {
+    return line(moodOf(turn), {
+      who,
+      text: mine ? turn.heard : turn.text,
+      under: mine ? turn.text : turn.heard,
+      note: delays.get(turn.id),
+      actions: [voice, !mine && play("In English", () => player.playNow(clip(turn.translation)))],
+    });
   }
-  if (delays.has(turn.id)) row.append(element("p", "delay", delays.get(turn.id)));
-
-  const old = $(row.id);
-  if (old) old.replaceWith(row);
-  else $("lines").append(row);
-  $("empty").hidden = true;
-  row.scrollIntoView({ block: "end", behavior: "smooth" });
+  const lost = mine
+    ? LOST[turn.failed] ?? "She heard your voice, but the translation didn't work."
+    : "That one couldn't be translated. Listen to her voice again.";
+  const text = turn.failed ? lost : mine ? "She's hearing you now…" : "Paati is speaking…";
+  return line(moodOf(turn), { who, text, actions: [voice] });
 }
 
 const say = (text) => ($("status").textContent = text);
+const hint = (text) => ($("hint").textContent = text);
+let lines;
 
 $("join").addEventListener("click", async () => {
   $("join").disabled = true;
   try {
     send = await join({
-      turn: show,
+      turn: (turn, past) => lines.put(turn, past),
       presence: (here) => say(here ? "Paati is here" : "Waiting for Paati to open her link"),
       offline: (lost) => lost && say("Connection lost. Trying again…"),
       demo: () => ($("demo").hidden = false),
@@ -69,11 +60,16 @@ $("join").addEventListener("click", async () => {
         const label = part === "voice" ? "voice" : "Tamil";
         const before = delays.get(id);
         delays.set(id, `${before ? `${before}, ` : "Reached her: "}${label} in ${seconds.toFixed(1)}s`);
-        if (turns.has(id)) show(turns.get(id));
+        if (turns.has(id)) lines.put(turns.get(id));
       },
     });
     $("welcome").hidden = true;
     $("call").hidden = false;
+    lines = new Lines($("call"), {
+      print,
+      first: () => line("child", { who: "Ready", text: "Say hello", under: "She hears your voice first, then the Tamil." }),
+      words: { line: "Line" },
+    });
   } catch (error) {
     console.error(error);
     $("join").disabled = false;
@@ -93,13 +89,22 @@ $("invite").addEventListener("click", async () => {
 });
 
 holdToTalk($("talk"), {
-  onStart: () => ($("hint").textContent = "Listening. Let go to send."),
+  onStart() {
+    hint("Let go to send");
+    lines.lay(line("child", { who: "You", text: "Go on, she's all ears" }));
+  },
   async onDone(wav, releasedAt) {
-    $("hint").textContent = wav ? "Hold to talk" : "Hold the button while you talk";
+    lines.lift();
+    hint(wav ? "Hold to talk" : "Keep holding while you talk");
     if (wav) await send(wav, releasedAt);
   },
   onError(error) {
     console.error(error);
-    $("hint").textContent = "That didn't send. Try again.";
+    lines.lift();
+    hint("That didn't send. Try again.");
   },
 });
+
+// Whoever you are about to talk to is already waiting.
+document.getElementById("waiting").append(face("paati"));
+talkWith(loudness);

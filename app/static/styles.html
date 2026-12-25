@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/static/icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Tamil:wght@400..800&display=swap">
+  <link rel="stylesheet" href="/static/style.css">
+  <title>Paati Bridge style sheet</title>
+  <style>
+    html { height: auto; }
+    body { height: auto; background: #fff; }
+    .sheet { max-width: 84rem; margin: auto; padding: 3rem 1.6rem 5rem; }
+    .sheet h1 { font-size: clamp(2.6rem, 7vw, 5rem); margin-bottom: 0.8rem; }
+    .sheet > p { font-size: 1.25rem; max-width: 36rem; }
+    h2 { font-size: 2rem; line-height: 1.1; letter-spacing: -0.02em; margin: 4rem 0 1.2rem; }
+    .colours { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+    .colours div { min-height: 17rem; padding: 1.4rem; display: flex; flex-direction: column; justify-content: flex-end; background: var(--back); color: var(--front); }
+    .colours b { font-size: 2rem; line-height: 1.1; }
+    .type { display: grid; gap: 1.6rem; }
+    .type p { overflow-wrap: anywhere; }
+    .type small { display: block; font-size: 0.85rem; opacity: 0.75; letter-spacing: 0; font-weight: 500; line-height: 1.4; }
+    .parts { display: grid; grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); gap: 1.6rem; }
+    .part { padding: 1.4rem; background: var(--back); color: var(--front); display: flex; flex-direction: column; gap: 1rem; }
+    .part .talk { width: calc(100% + 2.8rem); margin: 0 -1.4rem -1.4rem; }
+    .part .seat { flex: none; height: 17rem; margin: auto -1.4rem -1.4rem; }
+    .phones .big { max-height: 13rem; }
+    .phones { display: grid; grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr)); gap: 2.4rem 1.6rem; }
+    .phones figure { max-width: 24.5rem; }
+    .phones .app, .phones .panel { height: 47rem; max-width: none; }
+    .phones .paati { font-size: 1.2em; }
+    figcaption { margin-top: 0.7rem; font-weight: 600; }
+    .panel { --pad: 1.4rem; --front: var(--plum); --back: #fff; display: flex; flex-direction: column; box-shadow: inset 0 0 0 2px var(--plum); }
+    .panel .big { margin: 0.8rem 1.4rem; color: var(--pink); }
+    .panel > .under, .panel > .actions { padding: 0 1.4rem; }
+    .panel > .learn { margin: 0.7rem 1.4rem 1.2rem; justify-content: center; }
+    .panel > .talk { background: var(--plum); color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <h1>Paati Bridge style sheet</h1>
+    <p>You're not looking at a chat, you're looking at each other. One line fills the screen, and whoever is talking says it. The screen takes the colour of whoever is speaking, so you can tell who said it, and in whose language, from across the room.</p>
+
+    <h2>Characters</h2>
+    <div class="parts" id="faces"></div>
+
+    <h2>Colour</h2>
+    <div class="colours">
+      <div data-mood="paati"><b>Mango</b>#FFB000<br>Paati, speaking Tamil</div>
+      <div data-mood="child"><b>Plum</b>#2B0B2E<br>The grandchild, speaking English. Also all text on light screens.</div>
+      <div data-mood="english"><b>Pink</b>#C8055C<br>Paati, speaking English herself. Used for nothing else but the steps that lead there.</div>
+    </div>
+
+    <h2>Type</h2>
+    <div class="type">
+      <p style="font-size:clamp(3rem,10vw,7rem);font-weight:700;line-height:1;letter-spacing:-.03em">Did you eat?<small>A spoken line. Anek Tamil Bold, as large as the screen allows</small></p>
+      <p lang="ta" style="font-size:clamp(2.6rem,8vw,5.6rem);font-weight:700;line-height:1.15">சாப்டியா கண்ணா?<small lang="en">The same voice in Tamil, with more room between lines</small></p>
+      <p style="font-size:1.25rem;font-weight:500">I'll come home in January, Paati.<small>What it means. Medium, 21 px on the grandchild's phone, 26 px on Paati's</small></p>
+      <p style="font-weight:600">Hold to talk<small>Buttons and labels. Semibold, never below 17 px, and 21 px for Paati</small></p>
+    </div>
+
+    <h2>Controls</h2>
+    <div class="parts" id="parts"></div>
+
+    <h2>Screens</h2>
+    <div class="phones" id="phones"></div>
+  </div>
+  <script type="module" src="/static/styles.js"></script>
+</body>
+</html>

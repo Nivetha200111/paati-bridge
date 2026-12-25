@@ -32,6 +32,7 @@ class Turn:
     sender: str
     voice: str
     received: float
+    spoken_at: float = field(default_factory=time.time)
     # Paati saying a line in English herself. Never translated.
     own_english: str = ""
     heard: str = ""
@@ -45,6 +46,7 @@ class Turn:
         return {
             "id": self.id,
             "sender": self.sender,
+            "spoken_at": round(self.spoken_at * 1000),
             "voice": self.voice,
             "own_english": self.own_english,
             "heard": self.heard,

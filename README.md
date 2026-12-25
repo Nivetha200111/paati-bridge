@@ -9,8 +9,8 @@ Built for the Sarvam Year-End Hackathon 2026, Call Family More track.
 ## How it works
 
 1. The grandchild starts a call and sends Paati a link. There is no app to install and no login.
-2. Each person holds a button and talks. The other phone plays the real voice straight away, then the translation.
-3. Under her own lines, Paati can tap "இதை இங்கிலீஷ்ல பழகலாம்". She sees the English written in Tamil letters, hears it slowly, and tries it as often as she likes.
+2. Each person holds a button and talks. The other phone plays the real voice straight away, then the translation. Whoever is talking is on screen as a character whose mouth moves with the sound.
+3. Under her own lines, Paati can tap "இங்கிலீஷ்ல பழகலாம்". She sees the English written in Tamil letters, hears it slowly, and tries it as often as she likes. Each try slides her sunglasses a little further down.
 4. She saves the lines she wants. When she is ready, she says one on the call, and her grandchild sees that she said it herself.
 
 Her practice attempts never leave her phone, and nothing scores her pronunciation.

@@ -41,6 +41,13 @@ async function toWav(blob) {
   return new Blob([view], { type: "audio/wav" });
 }
 
+/** How loud a meter is right now, 0 to 1. */
+function loudness(meter) {
+  const wave = new Float32Array(meter.fftSize);
+  meter.getFloatTimeDomainData(wave);
+  return Math.min(1, Math.sqrt(wave.reduce((sum, x) => sum + x * x, 0) / wave.length) * 6);
+}
+
 export class Microphone {
   async open() {
     this.stream = await navigator.mediaDevices.getUserMedia({
@@ -51,11 +58,8 @@ export class Microphone {
     context.createMediaStreamSource(this.stream).connect(this.meter);
   }
 
-  /** Loudness right now, 0 to 1. */
   level() {
-    const wave = new Float32Array(this.meter.fftSize);
-    this.meter.getFloatTimeDomainData(wave);
-    return Math.min(1, Math.sqrt(wave.reduce((sum, x) => sum + x * x, 0) / wave.length) * 6);
+    return this.meter ? loudness(this.meter) : 0;
   }
 
   /** Records until stop() is called or the time limit. Resolves to a WAV, or null if too short. */
@@ -85,6 +89,11 @@ export class Player {
   #busy = false;
   #held = false;
   #source = null;
+  #meter = null;
+
+  level() {
+    return this.#source && this.#meter ? loudness(this.#meter) : 0;
+  }
 
   /** Adds a clip to the queue. `data` returns a promise of an ArrayBuffer. */
   add(data, onStart) {
@@ -121,7 +130,12 @@ export class Player {
         await new Promise((resolve) => {
           this.#source = context.createBufferSource();
           this.#source.buffer = buffer;
-          this.#source.connect(context.destination);
+          if (!this.#meter) {
+            this.#meter = context.createAnalyser();
+            this.#meter.fftSize = 512;
+            this.#meter.connect(context.destination);
+          }
+          this.#source.connect(this.#meter);
           this.#source.onended = resolve;
           this.#source.start();
           onStart?.();
