@@ -47,6 +47,12 @@ Phones only allow the microphone over HTTPS, so two real phones need a hosted co
 uv run pytest
 ```
 
+To check real speech, translation and delay with your own key (this uses a few credits):
+
+```bash
+uv run python -m scripts.live_check
+```
+
 ## Privacy
 
 Recordings go to Sarvam AI for translation. On this server they stay in memory only, and are dropped about six hours after a call goes quiet, or when it restarts. Anyone with a call's link can join it, so share it only with family.
